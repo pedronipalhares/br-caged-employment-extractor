@@ -106,7 +106,7 @@ class CAGEDExtractor:
         
         self.current_year = datetime.now().year
         self.current_month = datetime.now().month
-        self.start_year = 2020  # CAGED data starts from 2020
+        self.start_year = int(os.getenv("BACKFILL_START_YEAR", "2020"))  # CAGED data starts from 2020
         
         # Load grouping files
         self.groupings = self._load_groupings()
@@ -465,6 +465,11 @@ class CAGEDExtractor:
         logger.info("Checking FTP server for new CAGED data...")
         
         available_months = self._get_available_months()
+        recent = int(os.getenv("CAGED_RECENT_MONTHS", "0"))
+        if recent < 0:
+            raise ValueError("CAGED_RECENT_MONTHS must be nonnegative")
+        if recent and available_months:
+            available_months = sorted(available_months)[-recent:]
         
         if not available_months:
             logger.warning("No available months found on FTP server")

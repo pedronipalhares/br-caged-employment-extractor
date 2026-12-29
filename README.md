@@ -4,7 +4,7 @@ Measure hiring and departures in selected industries. Net job creation and the s
 
 **Macro and credit** · Python 3.11 · [Portfolio index](https://github.com/pedronipalhares/equity-research-data)
 
-> **Run timed out** · The offline suite passed. The live check reached its time limit before a complete result was verified. Allow additional time for the initial download.
+> **Download verified** · The live run produced 25 local file(s) and passed the runner’s output checks. This confirms retrieval at test time. It does not establish that every historical period is complete.
 
 ## Data and method
 
@@ -12,7 +12,7 @@ Measure hiring and departures in selected industries. Net job creation and the s
 
 1. [br_caged_employment](extractors/br_caged_employment.py) → `BR_CAGED_*.csv`, `BR_CAGED_FAEMING___SEEDS.csv`, `BR_CAGED_FAMRING___CANE.csv` and additional files.
 
-**Implementation guide** — [`_transform_fingerprint()`](extractors/br_caged_employment.py#L133) · [`_read_json()`](extractors/br_caged_employment.py#L148) · [`_load_groupings()`](extractors/br_caged_employment.py#L154) · [`_download_file_from_ftp()`](extractors/br_caged_employment.py#L286) · [`_download_and_save_temp()`](extractors/br_caged_employment.py#L463) · [`_extract_locked()`](extractors/br_caged_employment.py#L901) · [`run()`](extractors/br_caged_employment.py#L943)
+**Implementation guide** — [`_transform_fingerprint()`](extractors/br_caged_employment.py#L133) · [`_read_json()`](extractors/br_caged_employment.py#L148) · [`_load_groupings()`](extractors/br_caged_employment.py#L154) · [`_download_file_from_ftp()`](extractors/br_caged_employment.py#L286) · [`_download_and_save_temp()`](extractors/br_caged_employment.py#L463) · [`_extract_locked()`](extractors/br_caged_employment.py#L906) · [`run()`](extractors/br_caged_employment.py#L948)
 
 Included reference files are [CAGED.xlsx](groupings/CAGED.xlsx). Review these mappings and assumptions when updating the methodology.
 
@@ -32,7 +32,7 @@ python -m pip install -r requirements.txt
 
 The code does not require an API key. Access remains subject to the source provider’s terms and availability.
 
-The source is the Ministry of Labor FTP service at `ftp.mtps.gov.br`. Network access to FTP is required for new archives. The source workbooks are grouped locally before writing aggregate tables.
+Set `BACKFILL_START_YEAR=2026` to try only recent releases in a clean workspace. The default backfill begins in 2020. Use `CAGED_RECENT_MONTHS=1` to download just the most recent available file. Existing local archives can still contribute to the aggregate.
 
 Large historical archives require substantial disk space. Run on a Unix system with filesystem locking. Only run one writer against the raw data directory at a time.
 
