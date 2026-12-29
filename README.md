@@ -78,7 +78,6 @@ Look under `datasets/`. The runner checks for populated files and reports how ma
 | `BR_CAGED_SLAUGHER___BEEF.csv` | `date`, `year`, `month`, `uf`, `State`, `município`, `City_Name`, `subclasse`, `Sector_EN`, `saldomovimentação`, `salário` |
 | `BR_CAGED_SLAUGHER___CHICKEN.csv` | `date`, `year`, `month`, `uf`, `State`, `município`, `City_Name`, `subclasse`, `Sector_EN`, `saldomovimentação`, `salário` |
 | `BR_CAGED_SLAUGHER___PORK.csv` | `date`, `year`, `month`, `uf`, `State`, `município`, `City_Name`, `subclasse`, `Sector_EN`, `saldomovimentação`, `salário` |
-| `BR_CAGED__.csv` | Source-dependent fields. Inspect the output header. |
 
 ## Inspect a result
 
